@@ -42,6 +42,16 @@ fbq('track', 'PageView');
   .price{font-size:15px;color:var(--muted)}
   .thanks{display:none;background:var(--accent-2);color:var(--accent);padding:16px;border-radius:12px;font-weight:600}
   footer{margin-top:50px;font-size:12px;color:var(--muted)}
+
+  .phone{width:260px;margin:34px auto 0;border-radius:38px;background:#111;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+  .screen{border-radius:28px;overflow:hidden;background:#fff}
+  .shot{display:block;width:100%;height:auto}
+  .res{padding:14px 16px 18px}
+  .res .big{font-size:26px;font-weight:700;letter-spacing:-.01em}
+  .res .small{font-size:13px;color:var(--muted)}
+  .bar{height:8px;border-radius:99px;background:#eee;margin:10px 0 6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--accent-2);color:var(--accent);margin-top:6px}
 </style>
 </head>
 <body>
@@ -58,14 +68,19 @@ fbq('track', 'PageView');
   <div class="thanks">You're on the list. We'll email you when early access opens.</div>
   <p class="fine">Founding members: $4.99/month, locked for life. No spam.</p>
 
-  <div class="card demo" aria-hidden="true">
-    <div class="plate"></div>
-    <div>
-      <div class="stat">31 g protein</div>
-      <div class="price">Greek yogurt bowl · 280 kcal</div>
-      <div class="pill">Usually sits well with you</div>
-    </div>
-  </div>
+  <div class="phone" aria-hidden="true"><div class="screen"><svg class="shot" viewBox="0 0 236 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Photo of a yogurt bowl">
+<rect width="236" height="170" fill="#e9dfcf"/><rect y="120" width="236" height="50" fill="#d8cab3"/>
+<ellipse cx="118" cy="104" rx="84" ry="40" fill="#cfc4b4"/><ellipse cx="118" cy="96" rx="80" ry="36" fill="#f7f4ee"/>
+<ellipse cx="118" cy="94" rx="68" ry="28" fill="#fbfaf7"/>
+<g fill="#c98f4a"><ellipse cx="92" cy="88" rx="9" ry="4"/><ellipse cx="104" cy="98" rx="8" ry="4"/><ellipse cx="86" cy="100" rx="7" ry="3.5"/><ellipse cx="98" cy="84" rx="6" ry="3"/></g>
+<g fill="#5a3a8c"><circle cx="138" cy="86" r="5"/><circle cx="148" cy="94" r="5"/><circle cx="133" cy="98" r="4.5"/><circle cx="152" cy="82" r="4.5"/></g>
+<g fill="#d8324b"><circle cx="122" cy="104" r="5"/><circle cx="160" cy="102" r="4.5"/></g>
+<path d="M118 70 q6 -8 14 -4" stroke="#7aa35a" stroke-width="3" fill="none"/>
+<rect x="10" y="10" width="64" height="20" rx="10" fill="rgba(0,0,0,.45)"/><text x="42" y="24" font-size="10" fill="#fff" text-anchor="middle" font-family="Helvetica,Arial">Scanned</text>
+</svg>
+<div class="res"><div class="big">31 g protein</div><div class="small">Greek yogurt bowl · 280 kcal</div>
+<div class="bar"><i style="width:62%"></i></div><div class="small">62 of 100 g today</div>
+<div class="tag">Usually sits well with you</div></div></div></div>
 
   <h2>Built for eating less</h2>
   <ul>
@@ -82,7 +97,7 @@ fbq('track', 'PageView');
   </form>
   <div class="thanks">You're on the list. We'll email you when early access opens.</div>
 
-  <footer>SmallBites is a food and wellness log. It does not provide medical advice. Talk to your clinician about your treatment. © 2026 Snapwise Labs</footer>
+  <footer>SmallBites is a food and wellness log. It does not provide medical advice. Talk to your clinician about your treatment. <a href="privacy.html" style="color:inherit">Privacy</a> · © 2026 Snapwise Labs</footer>
 </div>
 <script>
   // FORM_ENDPOINT: set to the waitlist backend URL once hosting is chosen
