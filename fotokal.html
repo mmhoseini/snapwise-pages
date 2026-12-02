@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotokal — Fotoğrafını çek, kalorisini gör</title>
+<meta name="description" content="Yemeğinin fotoğrafını çek, kalori ve proteini saniyeler içinde öğren. Türk mutfağını tanıyan yapay zekâ.">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1020305013794225');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1020305013794225&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<style>
+  :root{--ink:#1f1d24;--muted:#625e6b;--bg:#fffaf5;--card:#fff;--accent:#d2462a;--accent-2:#fdeae4;--line:#eee4db}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:620px;margin:0 auto;padding:28px 22px 60px}
+  .brand{font-weight:700;font-size:18px;color:var(--accent)}
+  h1{font-size:40px;line-height:1.08;letter-spacing:-.025em;margin:36px 0 14px}
+  .sub{font-size:19px;color:var(--muted);margin:0 0 26px}
+  form{display:flex;gap:8px;flex-wrap:wrap}
+  input[type=email]{flex:1 1 230px;padding:15px 16px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  button{padding:15px 20px;font-size:16px;font-weight:600;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer}
+  .fine{font-size:13px;color:var(--muted);margin-top:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:34px}
+  .demo{display:flex;gap:16px;align-items:center}
+  .plate{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#f6c68a,#c9632f 60%,#8f3b1c);flex:none}
+  .stat{font-size:28px;font-weight:700}
+  .meta{font-size:15px;color:var(--muted)}
+  h2{font-size:22px;margin:44px 0 6px}
+  ul{padding:0;list-style:none;margin:16px 0 0}
+  li{padding:14px 0;border-top:1px solid var(--line)}
+  li b{display:block}
+  li span{color:var(--muted)}
+  .thanks{display:none;background:var(--accent-2);color:var(--accent);padding:16px;border-radius:12px;font-weight:600}
+  footer{margin-top:50px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Fotokal</div>
+
+  <h1>Fotoğrafını çek,<br>kalorisini gör.</h1>
+  <p class="sub">Tabağının fotoğrafını çek; kalori, protein ve porsiyonu saniyeler içinde öğren. Mercimek çorbasından mantıya, Türk mutfağını tanır.</p>
+
+  <form class="signup" onsubmit="return join(this)">
+    <input type="email" name="email" required placeholder="e-posta adresin" aria-label="E-posta">
+    <button type="submit">Erken erişim al</button>
+  </form>
+  <div class="thanks">Listeye eklendin! Erken erişim açıldığında sana e-posta göndereceğiz.</div>
+  <p class="fine">İlk üyelere özel: ayda 99 TL, ömür boyu bu fiyattan. Spam yok.</p>
+
+  <div class="card demo" aria-hidden="true">
+    <div class="plate"></div>
+    <div>
+      <div class="stat">540 kcal</div>
+      <div class="meta">Mantı, yoğurtlu · 1 porsiyon · 24 g protein</div>
+    </div>
+  </div>
+
+  <h2>Kalori saymak artık zahmet değil</h2>
+  <ul>
+    <li><b>Yazmak yok, aramak yok</b><span>Fotoğrafı çek, gerisini Fotokal halletsin.</span></li>
+    <li><b>Türk mutfağına göre eğitildi</b><span>Ev yemekleri, sokak lezzetleri ve tatlılar dahil.</span></li>
+    <li><b>Günlük hedefin tek bakışta</b><span>Kalori ve protein hedefine ne kadar kaldığını hemen gör.</span></li>
+    <li><b>Haftalık özet</b><span>Neyi ne kadar yediğini sade grafiklerle takip et.</span></li>
+  </ul>
+
+  <h2>İlk kullananlardan ol</h2>
+  <form class="signup" onsubmit="return join(this)">
+    <input type="email" name="email" required placeholder="e-posta adresin" aria-label="E-posta">
+    <button type="submit">Erken erişim al</button>
+  </form>
+  <div class="thanks">Listeye eklendin! Erken erişim açıldığında sana e-posta göndereceğiz.</div>
+
+  <footer>Fotokal bir beslenme günlüğüdür, tıbbi tavsiye vermez. © 2026 Snapwise Labs</footer>
+</div>
+<script>
+  // FORM_ENDPOINT: set to the waitlist backend URL once hosting is chosen
+  var FORM_ENDPOINT = "";
+  function join(f){
+    var email = f.email.value;
+    if (FORM_ENDPOINT) {
+      fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({email:email,page:"fotokal"})}).catch(function(){});
+    }
+    if (window.fbq) fbq('track','Lead');
+    document.querySelectorAll('.signup').forEach(function(x){x.style.display='none'});
+    document.querySelectorAll('.thanks').forEach(function(x){x.style.display='block'});
+    return false;
+  }
+</script>
+</body>
+</html>
