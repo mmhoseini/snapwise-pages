@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>ad render</title>
+<style>
+  html,body{margin:0;background:#888}
+  *{box-sizing:border-box}
+  .ad{width:1080px;height:1080px;position:relative;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg)}
+  .photo{position:absolute;left:0;top:0;width:100%;height:690px;object-fit:cover}
+  .shade{position:absolute;left:0;top:0;width:100%;height:690px;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 70%,rgba(0,0,0,.18) 100%)}
+  .brand{position:absolute;left:48px;top:44px;color:#fff;font-weight:800;font-size:44px;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+  .chip{position:absolute;right:48px;top:46px;background:rgba(255,255,255,.92);color:var(--accent);font-weight:700;font-size:26px;padding:12px 22px;border-radius:99px}
+  .card{position:absolute;left:48px;top:470px;width:470px;background:#fff;border-radius:34px;padding:30px 34px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+  .card .scan{font-size:22px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+  .card .big{font-size:66px;font-weight:800;letter-spacing:-.03em;color:#1d2321;margin-top:4px}
+  .card .small{font-size:26px;color:#5d6763;margin-top:2px}
+  .card .tag{display:inline-block;margin-top:16px;background:var(--accent-2);color:var(--accent);font-weight:700;font-size:24px;padding:8px 16px;border-radius:99px}
+  .bottom{position:absolute;left:0;top:690px;width:100%;height:390px;padding:150px 56px 0 56px}
+  .headline{font-size:68px;line-height:1.05;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+  .credit{position:absolute;right:20px;bottom:14px;font-size:16px;color:rgba(0,0,0,.4)}
+</style></head>
+<body>
+<div class="ad" id="ad">
+  <img class="photo" id="photo" alt="">
+  <div class="shade"></div>
+  <div class="brand" id="brand"></div>
+  <div class="chip" id="chip"></div>
+  <div class="card"><div class="scan" id="scan"></div><div class="big" id="big"></div><div class="small" id="small"></div><div class="tag" id="tag"></div></div>
+  <div class="bottom"><div class="headline" id="headline"></div></div>
+  <div class="credit" id="credit"></div>
+</div>
+<script>
+const FP = (f,w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=" + (w||1280);
+const SB = {brand:"SmallBites", bg:"#fbfaf6", ink:"#1d2321", accent:"#2f6b4f", accent2:"#e8f1ec", scan:"Scanned meal"};
+const FK = {brand:"Fotokal", bg:"#fffaf5", ink:"#1f1d24", accent:"#d2462a", accent2:"#fdeae4", scan:"Tarandı"};
+const YOGURT = {src:"https://cdn.pixabay.com/photo/2017/12/14/02/41/yogurt-3018152_1280.jpg", credit:"", pos:"center 60%"};
+const CHICKEN = {src:FP("Grilled chicken with mashed potatoes fresh salad.jpg"), credit:"Photo: Shark2025, CC BY-SA 4.0", pos:"center 45%"};
+const ISKENDER = {src:FP("Iskender kebab on plate.jpg"), credit:"Foto: Scott Dexter, CC BY-SA 2.0", pos:"center 55%"};
+const MANTI = {src:FP("Manti in Cappadocia.jpg"), credit:"Foto: ekke vasli, CC BY 2.0", pos:"center 50%"};
+const KAHVALTI = {src:FP("TurkishBreakfastAtCesme.jpg"), credit:"Foto: MustafaERTAN, CC BY-SA 4.0", pos:"center 50%"};
+const ADS = {
+  sb1:{t:SB, p:YOGURT, chip:"For GLP-1 users", big:"24 g protein", small:"Greek yogurt · 250 kcal", tag:"Usually sits well with you", h:"Made for people on GLP-1 medication."},
+  sb2:{t:SB, p:YOGURT, chip:"Small appetite?", big:"24 g protein", small:"Greek yogurt · 250 kcal", tag:"Usually sits well with you", h:"Made for people on weight loss medication."},
+  sb3:{t:SB, p:CHICKEN, chip:"Snap. See protein.", big:"38 g protein", small:"Grilled chicken plate · 520 kcal", tag:"62 of 100 g today", h:"Eating less? Make every bite count."},
+  sb4:{t:SB, p:YOGURT, chip:"Learns what works", big:"Sits well", small:"Greek yogurt · 24 g protein", tag:"Your go-to on low days", h:"Find the foods that sit well with you."},
+  fk1:{t:FK, p:ISKENDER, chip:"Türk mutfağını tanır", big:"820 kcal", small:"İskender · 42 g protein", tag:"1 porsiyon", h:"Fotoğrafını çek, kalorisini gör."},
+  fk2:{t:FK, p:MANTI, chip:"Türk mutfağını tanır", big:"540 kcal", small:"Yoğurtlu mantı · 24 g protein", tag:"1 porsiyon", h:"Mantı mı, İskender mi? Fotokal bilir."},
+  fk3:{t:FK, p:KAHVALTI, chip:"Saniyeler içinde", big:"610 kcal", small:"Serpme kahvaltı · 28 g protein", tag:"Günlük hedef: %31", h:"Yazmak yok, aramak yok. Sadece fotoğraf."}
+};
+const a = ADS[new URLSearchParams(location.search).get("a") || "sb1"];
+const r = document.documentElement.style;
+r.setProperty("--bg",a.t.bg); r.setProperty("--ink",a.t.ink); r.setProperty("--accent",a.t.accent); r.setProperty("--accent-2",a.t.accent2);
+const ph = document.getElementById("photo"); ph.src = a.p.src; ph.style.objectPosition = a.p.pos;
+for (const [id,v] of Object.entries({brand:a.t.brand, chip:a.chip, scan:a.t.scan, big:a.big, small:a.small, tag:a.tag, headline:a.h, credit:a.p.credit})) document.getElementById(id).textContent = v;
+</script>
+</body></html>
